@@ -1,22 +1,22 @@
-import { Controller, Get, Post } from '@nestjs/common';
+import { Body, Controller, Get, Post } from '@nestjs/common';
+import { CreateUserDto } from 'src/users/dto/user.dto';
 import { UserserviceService } from 'src/users/services/userservice/userservice.service';
 
 @Controller('usercontroller')
 export class UsercontrollerController {
- private users = [];
+
 
  constructor(private userserviceService: UserserviceService){
-     
  }
 
 
     @Post()
-    createUser( ){
-        
+    createUser(@Body userdetailes : CreateUserDto){
+        this.userserviceService.createUser(userdetailes);
     }
      @Get()
     getUsers(){
-        return this.users;
+        
     }
     @Get(':id')
     getUserById(){
