@@ -1,4 +1,4 @@
-import { IsEmail, IsNotEmpty, Min } from "class-validator";
+import { IsEmail, IsNotEmpty, IsNumber, Min } from "class-validator";
 
 export class CreateUserDto{
     @IsNotEmpty()
@@ -8,5 +8,6 @@ export class CreateUserDto{
     email !: string;
     @IsNotEmpty()
     @Min(18)
+    @IsNumber()
     age !: number;
 }
